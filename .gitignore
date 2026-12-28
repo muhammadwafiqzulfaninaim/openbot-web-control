@@ -1,0 +1,24 @@
+# Dependencies (the project has none at runtime, but keep this for tooling)
+node_modules/
+
+# Environment and secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Logs and runtime data
+*.log
+npm-debug.log*
+coverage/
+data/
+tmp/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

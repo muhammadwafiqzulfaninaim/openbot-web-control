@@ -1,0 +1,35 @@
+services:
+  openbot-web-control:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      NODE_ENV: production
+      WEB_ACCESS_TOKEN: ${WEB_ACCESS_TOKEN:?Set WEB_ACCESS_TOKEN in .env or your environment}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-12}
+      COOKIE_SECURE: ${COOKIE_SECURE:-auto}
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      OPENBOT_AUTOMATION_DIR: /openbot-automation
+      OPENBOT_API_URL: ${OPENBOT_API_URL:-}
+      OPENBOT_API_TOKEN: ${OPENBOT_API_TOKEN:-}
+      OPENBOT_TIMEOUT_MS: ${OPENBOT_TIMEOUT_MS:-30000}
+    volumes:
+      # Read-only access to OpenBot's automation credentials on the host.
+      # Adjust the host path if OpenBot runs elsewhere or uses explicit env vars.
+      - "${HOME}/.config/OpenBot/automation:/openbot-automation:ro"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN to use the tunnel profile}
+    depends_on:
+      - openbot-web-control
+    profiles: ["tunnel"]

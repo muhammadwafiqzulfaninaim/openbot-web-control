@@ -1,0 +1,35 @@
+{
+  "name": "openbot-web-control",
+  "version": "1.0.0",
+  "description": "A secure, self-hosted web console for controlling OpenBot agents, with optional Cloudflare Tunnel support.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "openbot",
+    "web-control",
+    "remote-control",
+    "dashboard",
+    "self-hosted",
+    "cloudflare-tunnel",
+    "automation"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "setup": "node scripts/setup.mjs",
+    "test": "node --test test/",
+    "check": "node scripts/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammadwafiqzulfaninaim/openbot-web-control.git"
+  },
+  "bugs": {
+    "url": "https://github.com/muhammadwafiqzulfaninaim/openbot-web-control/issues"
+  },
+  "homepage": "https://github.com/muhammadwafiqzulfaninaim/openbot-web-control#readme"
+}

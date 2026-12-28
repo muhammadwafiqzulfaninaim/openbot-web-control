@@ -1,0 +1,17 @@
+# Cloudflare Tunnel configuration example (CLI-managed named tunnel).
+#
+# 1. cloudflared tunnel login
+# 2. cloudflared tunnel create openbot-web-control
+# 3. cloudflared tunnel route dns openbot-web-control control.example.com
+# 4. Copy this file to ~/.cloudflared/config.yml and replace the placeholders.
+#
+# Prefer a dashboard-managed token? Use docker-compose.yml with the "tunnel"
+# profile and CLOUDFLARE_TUNNEL_TOKEN instead of this file.
+
+tunnel: YOUR-TUNNEL-UUID-HERE
+credentials-file: /home/YOUR_USER/.cloudflared/YOUR-TUNNEL-UUID-HERE.json
+
+ingress:
+  - hostname: control.example.com
+    service: http://127.0.0.1:8787
+  - service: http_status:404
