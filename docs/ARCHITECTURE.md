@@ -68,7 +68,7 @@ The journal is intentionally ephemeral and bounded to 100 tasks. Restarting the 
 
 ## Demo mode
 
-With `DEMO_MODE=true`, `createOpenBotClient()` returns `MockOpenBotClient` instead of `OpenBotClient`. The mock implements the same methods and advances deliveries based on elapsed time (`queued` for 1.2 s, `running` until 3 s, then `completed` with a canned answer). This powers the README screenshot, local UI work, and manual testing without an OpenBot install.
+With `DEMO_MODE=true`, `createOpenBotClient()` returns `MockOpenBotClient` instead of `OpenBotClient`. The mock implements the same methods and advances deliveries based on elapsed time (`queued` for 1.2 s, `running` until 3 s, then `completed` with a canned answer). This powers local UI work and manual testing without an OpenBot install.
 
 The test suite additionally spins up a real local HTTP mock of the OpenBot automation API to exercise credential files, token rotation, error mapping, and timeouts.
 

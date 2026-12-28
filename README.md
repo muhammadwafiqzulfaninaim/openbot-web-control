@@ -22,11 +22,17 @@ OpenBot Web Control is a small, dependency-free Node.js server plus a polished w
 - **Demo mode** — explore the full interface with a built-in mock OpenBot backend before connecting the real one.
 - **Zero runtime dependencies** — no `npm install` needed to run; easy to audit, easy to containerize.
 
-## Screenshot
+## Screenshots
+
+**Agent console** — connected to OpenBot, with a running delivery and a completed answer:
 
 ![OpenBot Web Control dashboard](docs/screenshot.png)
 
-> The screenshot above is captured in demo mode. Your live agents and tasks appear in the same layout.
+**Inside a remote browser session** — the console running in a self-hosted Live Browser session, where a human can click **Take control** to take over the browser from the agent at any time:
+
+![OpenBot Web Control running inside a Live Browser session](docs/live-browser.png)
+
+> Screenshots use sample agents and tasks.
 
 ## Architecture
 
